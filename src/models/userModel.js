@@ -25,12 +25,12 @@ const userSchema = new mongoose.Schema({
         default:false
     },
     forgotPasswordToken: String,
-    forgotPasswordTokenExpiry: Date,
+    forgotPasswordTokenExpires: Date,
     verifyToken: String,
-    verifyTokenExpiry: Date,
+    verifyTokenExpires: Date,
 })
 
 
- const User =  mongoose.models.users|| mongoose.model("User", userSchema);
+ const User =  mongoose.models.User|| mongoose.model("User", userSchema);
 
  export default User;

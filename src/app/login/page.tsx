@@ -55,7 +55,15 @@ export default function LoginPage() {
             type="password" id="password" value={user.password} placeholder="Password" onChange={(e) => setUser({...user,password:e.target.value})} />
             <button onClick={onLogin} className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors duration-300">{buttonDisabled ? "No login": "Login"}</button>
             <p className="mt-4">Don't have an account? <Link href="/signup" className="text-blue-500 hover:underline">Signup</Link></p>
-
+        <div className="flex justify-end mb-4">
+            <Link
+                href="/forgotpassword"
+                className="text-blue-500 hover:underline text-sm"
+            >
+                Forgot Password?
+            </Link>
         </div>
+        </div> 
+        
     )
 }

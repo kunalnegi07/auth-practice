@@ -3,6 +3,7 @@ import {connect} from "@/src/dbConfig/dbConfig.ts"
 import User from "@/src/models/userModel.js";
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
+import { sendEmail } from "@/src/helpers/mailer";
 
 await  connect();
 
@@ -34,16 +35,23 @@ export async function POST(request: NextRequest) {
 
         const savedUser = await createdUser.save();
 
+        await sendEmail({
+            email,
+            emailType: "VERIFY",
+            userId: savedUser._id
+        });
+
         return NextResponse.json({
             message: "User created successfully",
             success: true,
             savedUser
         }, { status: 201 });
 
-    } catch (error:any) {
-        return NextResponse.json(
-            { error: error.message },
-            { status: 500 }
-        );
-    }
+    } catch (error: any) {
+
+    return NextResponse.json(
+        { error: error.message },
+        { status: 500 }
+    );
+}
 }

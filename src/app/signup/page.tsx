@@ -20,16 +20,31 @@ export default function signupPage() {
 
     const [loading,setLoading] = React.useState(false);
 
-    const onSingnup = async () => {
-        try {
-            setLoading(true)
-            axios.post("/api/users/signup",user)
-            router.push("/login")
-        } catch (error:any) {
-            console.log("Signup failed", error.message);
-            toast.error(error.message)
-        }
+    
+const onSingnup = async () => {
+    try {
+        setLoading(true);
+
+        const response = await axios.post(
+            "/api/users/signup",
+            user
+        );
+
+        toast.success("Check your email for verification!");
+        router.push("/login");
+
+    } catch (error: any) {
+        console.error("Signup failed:", error);
+
+        toast.error(
+            error.response?.data?.error || "Signup failed"
+        );
+
+    } finally {
+        setLoading(false);
     }
+};
+
 
     useEffect(()=>{
         if(user.username.length > 0 && user.email.length > 0 && user.password.length > 0){
